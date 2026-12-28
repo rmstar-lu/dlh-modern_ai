@@ -20,6 +20,7 @@ def add_classification_head(base_model, num_classes):
     """ Attach classification head to base model """
     model = keras.Sequential()
     model.add(base_model)
+    model.add(keras.layers.Dropout(0.2))
     model.add(keras.layers.Dense(
         128,
         activation="relu",

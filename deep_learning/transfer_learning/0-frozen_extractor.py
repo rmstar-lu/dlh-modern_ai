@@ -13,8 +13,7 @@ Add a GlobalAveragePooling2D layer on top
 Return a Keras Model that outputs features from input images using the
 frozen base model.
 """
-from tensorflow import keras as K
-from tensorflow.keras.applications import MobileNetV2
+from tensorflow import keras
 
 
 def build_feature_extractor():
@@ -22,17 +21,17 @@ def build_feature_extractor():
     Build a model that outputs features from input images using the
     frozen base model of MobileNetV2
     """
-    base_model = MobileNetV2(
+    base_model = keras.applications.MobileNetV2(
         weights="imagenet",
         include_top=False,
         input_shape=(224, 224, 3),
     )
     base_model.trainable = False
 
-    X = inputs = K.Input((224, 224, 3))
+    X = inputs = keras.Input((224, 224, 3))
     # This scales pixels to [-1, 1]:
-    # X = K.applications.mobilenet_v2.preprocess_input(X)
+    # X = keras.applications.mobilenet_v2.preprocess_input(X)
     Y = base_model(X, training=False)
-    outputs = K.layers.GlobalAveragePooling2D()(Y)
-    model = K.Model(inputs, outputs)
+    outputs = keras.layers.GlobalAveragePooling2D()(Y)
+    model = keras.Model(inputs, outputs)
     return model

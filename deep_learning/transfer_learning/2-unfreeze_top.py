@@ -14,7 +14,6 @@ Leave earlier layers frozen.
 
 Return None
 """
-from tensorflow import keras
 
 
 def unfreeze_top_layers(model, n_layers):

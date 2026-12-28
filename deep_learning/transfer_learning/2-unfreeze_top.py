@@ -18,7 +18,6 @@ Return None
 
 def unfreeze_top_layers(model, n_layers):
     """ Unfreeze the last n_layers of the base model """
-    model.trainable = True
 
-    for layer in model.layers[:-n_layers]:
-        layer.trainable = False
+    for layer in model.layers[-n_layers:]:
+        layer.trainable = True

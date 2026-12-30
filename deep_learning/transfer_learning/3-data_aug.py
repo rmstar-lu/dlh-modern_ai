@@ -26,7 +26,7 @@ def build_data_augmentation():
     ))
     model.add(keras.layers.RandomContrast(
         0.1,
-        value_range=(0., 1.),
+        value_range=(-1., 1.),
         seed=42,
     ))
 
